@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vijayavani K · Model Card</title>
+  <meta name="description" content="Vijayavani K — B.Tech AI & Data Science. Full-stack and machine-learning builder. Portfolio presented as a model card." />
+  <meta property="og:title" content="Vijayavani K · Model Card" />
+  <meta property="og:description" content="AI & Data Science undergrad who ships explainable, multilingual software." />
+  <meta name="theme-color" content="#f2ede2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' text-anchor='middle' fill='%23f2ede2'%3EVK%3C/text%3E%3Ccircle cx='52' cy='14' r='5' fill='%23e2471e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ───────── Top bar ───────── -->
+  <header class="bar" id="bar">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark">VK</span>
+      <span class="brand-file mono">vijayavani_k<span class="dim">.model</span></span>
+    </a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#intended-use"><span class="dim">§01</span> Use</a>
+      <a href="#experiments"><span class="dim">§02</span> Experiments</a>
+      <a href="#features"><span class="dim">§03</span> Features</a>
+      <a href="#training"><span class="dim">§04</span> Training</a>
+      <a href="#inference"><span class="dim">§05</span> Inference</a>
+    </nav>
+    <div class="bar-right mono">
+      <span class="epoch" aria-hidden="true">epoch <b id="scrollEpoch">000</b></span>
+      <button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <span class="theme-dot"></span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </header>
+
+  <main id="main">
+    <!-- ───────── Hero ───────── -->
+    <section class="hero" id="top">
+      <div class="hero-head mono">
+        <span>MODEL CARD</span>
+        <span class="dim">rev. 2026.11</span>
+        <span class="status"><i></i> accepting: internships · collabs · hackathon teams</span>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <h1 class="sr">Vijayavani K</h1>
+        <div class="train mono" aria-live="off">
+          <span>epoch <b id="epoch">00</b>/60</span>
+          <span>loss <b id="loss">2.3026</b></span>
+          <button type="button" id="retrain" class="link-btn">↻ re-train</button>
+        </div>
+        <p class="stage-hint mono dim">move your cursor through the points →</p>
+      </div>
+
+      <div class="hero-foot">
+        <p class="lede">
+          An <em>AI &amp; Data Science</em> undergrad who builds software that
+          <em>shows its working</em>: health reports explained in three languages,
+          negotiation agents with zero black boxes, reorder plans for corner shops.
+        </p>
+        <dl class="spec mono">
+          <div><dt>name</dt><dd>Vijayavani K</dd></div>
+          <div><dt>architecture</dt><dd>Python · Java · TypeScript · React</dd></div>
+          <div><dt>training data</dt><dd>B.Tech, AI &amp; Data Science</dd></div>
+          <div><dt>fine-tuned on</dt><dd>4 hackathons · 2 internships</dd></div>
+          <div><dt>output languages</dt><dd>English · தமிழ் · हिन्दी</dd></div>
+          <div><dt>license</dt><dd>open to collaborate</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────── §01 Intended use ───────── -->
+    <section class="sec" id="intended-use">
+      <header class="sec-head">
+        <span class="sec-no mono">§01</span>
+        <h2>Intended use</h2>
+        <p class="sec-sub mono dim">what this model is good at</p>
+      </header>
+
+      <div class="use-grid">
+        <article class="use reveal">
+          <span class="use-k mono">01 / primary</span>
+          <h3>Turning messy data into a <em>decision</em></h3>
+          <p>Lab reports in mixed units, 2,000 supplier threads, a shop's sales ledger. I like the step where raw rows become one clear answer, and every number on screen can be traced back to its source.</p>
+        </article>
+        <article class="use reveal">
+          <span class="use-k mono">02 / primary</span>
+          <h3>Leading the <em>front end</em> of a team build</h3>
+          <p>Team leader on DOC and the Procurement Desk. I own the interface people actually touch: 27-page PWAs, voice, dark mode, multilingual UI, and the demo path judges click through.</p>
+        </article>
+        <article class="use reveal">
+          <span class="use-k mono">03 / secondary</span>
+          <h3>Interfaces that <em>move</em></h3>
+          <p>Scroll-driven 3D camera flights, a 100-layer parallax dive to the sea floor, a cyborg face whose eyes follow you. Built from scratch for Techfest, IIT Bombay.</p>
+        </article>
+      </div>
+
+      <aside class="limits reveal">
+        <span class="mono">⚠ known limitations</span>
+        <p>Will occasionally over-engineer a landing page. Cannot resist adding a dark mode. Requires coffee during hackathon nights.</p>
+      </aside>
+    </section>
+
+    <!-- ───────── §02 Experiments ───────── -->
+    <section class="sec" id="experiments">
+      <header class="sec-head">
+        <span class="sec-no mono">§02</span>
+        <h2>Experiment log</h2>
+        <p class="sec-sub mono dim">every run, with the metrics that matter</p>
+      </header>
+
+      <div class="filters mono" role="group" aria-label="Filter experiments" id="filters"></div>
+
+      <div class="log" id="log" role="list"></div>
+      <div class="peek" id="peek" aria-hidden="true"><canvas width="240" height="150"></canvas><span class="mono"></span></div>
+    </section>
+
+    <!-- ───────── §03 Feature importance ───────── -->
+    <section class="sec" id="features">
+      <header class="sec-head">
+        <span class="sec-no mono">§03</span>
+        <h2>Feature importance</h2>
+        <p class="sec-sub mono dim">no self-rated stars: importance = how many logged runs actually use it</p>
+      </header>
+
+      <div class="fi-wrap">
+        <div class="fi" id="fi" role="list"></div>
+        <aside class="fi-side reveal">
+          <p class="mono dim">// method</p>
+          <p>Each bar is counted from the experiment log above. Hover a feature to light up the runs it contributed to.</p>
+          <div class="fi-legend mono">
+            <span><i class="sw sw-a"></i>language</span>
+            <span><i class="sw sw-b"></i>framework / library</span>
+            <span><i class="sw sw-c"></i>ML / data</span>
+            <span><i class="sw sw-d"></i>platform / tool</span>
+          </div>
+          <ul class="fi-hits mono" id="fiHits"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ───────── §04 Training history ───────── -->
+    <section class="sec" id="training">
+      <header class="sec-head">
+        <span class="sec-no mono">§04</span>
+        <h2>Training history</h2>
+        <p class="sec-sub mono dim">validation loss over time — lower is better, and it keeps going down</p>
+      </header>
+
+      <div class="curve-wrap reveal">
+        <svg class="curve" id="curve" role="img" aria-label="Training curve of milestones from 2024 to 2026"></svg>
+        <div class="curve-tip mono" id="curveTip" hidden></div>
+      </div>
+      <ol class="milestones" id="milestones"></ol>
+    </section>
+
+    <!-- ───────── §05 Inference ───────── -->
+    <section class="sec" id="inference">
+      <header class="sec-head">
+        <span class="sec-no mono">§05</span>
+        <h2>Run inference</h2>
+        <p class="sec-sub mono dim">ask the model something</p>
+      </header>
+
+      <div class="infer">
+        <div class="console reveal" aria-live="polite">
+          <div class="console-top mono"><span></span><span></span><span></span><em>vijayavani_k.predict()</em></div>
+          <div class="console-body mono" id="console">
+            <p class="sys">&gt; model loaded · 4 hackathons · 0 hallucinations promised</p>
+          </div>
+          <form class="prompt" id="prompt" autocomplete="off">
+            <label class="sr" for="q">Ask a question</label>
+            <span class="mono caret">&gt;</span>
+            <input id="q" class="mono" type="text" placeholder="try: best project? · skills? · hire?" maxlength="120" />
+            <button class="mono" type="submit">run ⏎</button>
+          </form>
+          <div class="chips mono" id="chips"></div>
+        </div>
+
+        <div class="reach reveal">
+          <p class="reach-big">Have a problem with <em>messy data</em> and a deadline?</p>
+          <a class="cta" href="https://www.linkedin.com/in/vijayavani-k-b4090a338" target="_blank" rel="noopener">
+            <span>Message on LinkedIn</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="cta ghost" href="https://github.com/vijayavani27-AI" target="_blank" rel="noopener">
+            <span>Read the code on GitHub</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Vijayavani K</span>
+    <span class="dim">hand-built · HTML, CSS, vanilla JS · no frameworks were harmed</span>
+    <a href="#top">↑ top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
