@@ -110,8 +110,8 @@
     { t: "Sales & Revenue Dashboard", img: "sales", d: "Interactive Power BI dashboard tracking sales, profit and category trends.", tags: ["Power BI", "Data viz"], code: GH + "Sales-Revenue-Analysis-Dashboard" },
     { t: "Customer Segmentation", emoji: "🎯", glow: "rgba(255,92,138,.35)", d: "Grouped mall customers into 5 segments by income and spending score with K-Means.", tags: ["Python", "Scikit-learn", "K-Means"], code: GH + "Customer-Segmentation-Project" },
     { t: "House Price Prediction", emoji: "🏠", glow: "rgba(63,213,255,.3)", d: "Regression model predicting house prices, plus an automated data-cleaning report.", tags: ["Python", "Pandas", "Regression"], code: GH + "Predictive-Analytics-Housing" },
-    { t: "CODSOFT Java Suite", emoji: "☕", glow: "rgba(255,181,71,.32)", d: "All 5 internship tasks: ATM, grade calculator, currency converter, student management and more.", tags: ["Java", "OOP"], code: GH + "codsoft" },
-    { t: "Chronos Stopwatch", img: "stopwatch", d: "A polished stopwatch with lap history. Prodigy InfoTech internship, task 2.", tags: ["JavaScript", "CSS"], code: GH + "PRODIGY_WD_02" },
+    { t: "CODSOFT Java Suite", emoji: "☕", glow: "rgba(255,181,71,.32)", d: "All 5 virtual internship tasks: ATM, grade calculator, currency converter, student management and more.", tags: ["Java", "OOP"], code: GH + "codsoft" },
+    { t: "Chronos Stopwatch", img: "stopwatch", d: "A polished stopwatch with lap history. Prodigy InfoTech virtual internship, task 2.", tags: ["JavaScript", "CSS"], code: GH + "PRODIGY_WD_02" },
     { t: "Cybergrid Tic-Tac-Toe", img: "tictactoe", d: "Neon two-player tic-tac-toe with win and draw detection. Prodigy InfoTech, task 3.", tags: ["JavaScript", "Game logic"], code: GH + "PRODIGY_WD_03" },
   ];
 
@@ -121,8 +121,8 @@
     { date: "Nov 2026", kind: ["hack", "Hackathon"], title: "PromptWars Virtual", org: "AirWise · Challenge 6", desc: "Shipped a GenAI urban air-quality assistant powered by live AQI data and Google Gemini." },
     { date: "Nov 2026", kind: ["build", "Techfest"], title: "Techfest, IIT Bombay", org: "Campus Ambassador tasks", desc: "Designed and built four live sites: a 3D universe, a parallax dive, a cyborg landing page and a landing redesign." },
     { date: "Oct 2026", kind: ["hack", "Hackathon"], title: "Altrix Labs Hackathon", org: "DOC: Doctor On Call · Team Leader", desc: "Led a five-member team building an AI personal health copilot with OCR, clinical formulas and 3 languages." },
-    { date: "Jun 2026", kind: ["intern", "Internship"], title: "Web Development Intern", org: "Prodigy InfoTech", desc: "Built an interactive navigation menu, a stopwatch with laps and a tic-tac-toe game." },
-    { date: "Jun 2026", kind: ["intern", "Internship"], title: "Java Development Intern", org: "CODSOFT", desc: "Completed all 5 tasks (3 were required) as clean, library-free Java applications." },
+    { date: "Jun 2026", kind: ["intern", "Virtual internship"], title: "Web Development Virtual Intern", org: "Prodigy InfoTech", desc: "Built an interactive navigation menu, a stopwatch with laps and a tic-tac-toe game." },
+    { date: "Jun 2026", kind: ["intern", "Virtual internship"], title: "Java Development Virtual Intern", org: "CODSOFT", desc: "Completed all 5 tasks (3 were required) as clean, library-free Java applications." },
     { date: "Ongoing", kind: ["learn", "Education"], title: "B.Tech, AI & Data Science", org: "Undergraduate degree", desc: "Machine learning, data analytics and software engineering, applied through projects and hackathons." },
   ];
 
