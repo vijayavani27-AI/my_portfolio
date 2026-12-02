@@ -121,6 +121,7 @@
     { date: "Nov 2026", kind: ["hack", "Hackathon"], title: "PromptWars Virtual", org: "AirWise · Challenge 6", desc: "Shipped a GenAI urban air-quality assistant powered by live AQI data and Google Gemini." },
     { date: "Nov 2026", kind: ["build", "Techfest"], title: "Techfest, IIT Bombay", org: "Campus Ambassador tasks", desc: "Designed and built four live sites: a 3D universe, a parallax dive, a cyborg landing page and a landing redesign." },
     { date: "Oct 2026", kind: ["hack", "Hackathon"], title: "Altrix Labs Hackathon", org: "DOC: Doctor On Call · Team Leader", desc: "Led a five-member team building an AI personal health copilot with OCR, clinical formulas and 3 languages." },
+    { date: "Aug 2026", kind: ["learn", "Trailhead"], title: "Salesforce Trailhead · Ranger", org: "100+ badges · Agentblazer Innovator '26", desc: "Earned the Prompt Builder Templates superbadge, plus badges in Agentforce, Data 360, Apex and Lightning Web Components.", link: ["View Trailblazer profile", "https://www.salesforce.com/trailblazer/zrgab4r01098mad815"] },
     { date: "Jun 2026", kind: ["intern", "Virtual internship"], title: "Web Development Virtual Intern", org: "Prodigy InfoTech", desc: "Built an interactive navigation menu, a stopwatch with laps and a tic-tac-toe game." },
     { date: "Jun 2026", kind: ["intern", "Virtual internship"], title: "Java Development Virtual Intern", org: "CODSOFT", desc: "Completed all 5 tasks (3 were required) as clean, library-free Java applications." },
     { date: "Ongoing", kind: ["learn", "Education"], title: "B.Tech, AI & Data Science", org: "Undergraduate degree", desc: "Machine learning, data analytics and software engineering, applied through projects and hackathons." },
@@ -241,6 +242,7 @@
         <h3>${esc(j.title)}</h3>
         <div class="tl-org">${esc(j.org)}</div>
         <p class="desc">${esc(j.desc)}</p>
+        ${j.link ? `<a class="tl-link" href="${j.link[1]}" target="_blank" rel="noopener">${esc(j.link[0])} ↗</a>` : ""}
       </article>
     </div>`).join(""));
   const tlFill = $("#tlFill");
