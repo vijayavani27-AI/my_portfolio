@@ -51,6 +51,14 @@
       ["Jupyter", "jupyter/jupyter-original.svg", "Notebooks"],
       ["Power BI", "📊", "Dashboards"],
     ],
+    "Salesforce": [
+      ["Salesforce Platform", "salesforce/salesforce-original.svg", "Trailhead Ranger"],
+      ["Agentforce", "🤖", "AI agents"],
+      ["Prompt Builder", "🧩", "Superbadge"],
+      ["Apex", "⚙️", "Server-side logic"],
+      ["Lightning Web Components", "⚡", "LWC UI"],
+      ["Data 360", "☁️", "Unified data"],
+    ],
     "Tools": [
       ["Git", "git/git-original.svg", "Version control"],
       ["GitHub", "github/github-original.svg", "25+ repos", true],
@@ -62,6 +70,10 @@
 
   const FEATURED = [
     {
+      key: "doc", gallery: [["doc", "Landing page"], ["doc-dashboard", "Patient dashboard"], ["doc-risks", "Hidden risks found across reports"], ["doc-trends", "Timeline & trends"], ["doc-summary", "Doctor summary"], ["doc-mobile", "Mobile view", true]],
+      problem: "Every lab report checks one number at a time. Risks that only appear when you combine values across different labs, dates and medicines stay hidden, and reports use different units and names for the same test.",
+      steps: ["Own OCR + NER pipeline reads lab reports, prescriptions and discharge summaries", "Normalises every value to one scale, whatever the lab's units", "Joins results across labs, dates and medicines into one timeline", "Runs 8 validated clinical formulas (e.g. FIB-4 liver scarring) with XGBoost + TreeSHAP risk scores", "Explains each finding in English, हिन्दी or தமிழ் with a source for every number"],
+      myRole: "Team leader of five and frontend lead: a 27-page installable PWA with voice, dark mode, three languages and a one-click judge demo.",
       name: "DOC: Doctor On Call", img: "doc", url: "doc-doctor-on-call.onrender.com", accent: "#3fd5ff", bg: "linear-gradient(135deg,#0b2a35,#0d0d16)",
       event: "Altrix Labs Hackathon", role: "👑 Team Leader",
       tagline: "AI health copilot that finds the disease hiding between your reports.",
@@ -71,6 +83,10 @@
       links: [["Live demo", "https://doc-doctor-on-call.onrender.com/demo", true], ["Source code", GH + "doc-doctor-on-call"]],
     },
     {
+      key: "procure", gallery: [["procurement", "Decide one thread: live demo UI"]],
+      problem: "2,000 supplier negotiation threads had to be answered exactly as the company's procurement playbook says, including amendments, FX rates, walk-away prices, approval limits and suppliers trying prompt injection.",
+      steps: ["Parses the playbook markdown at start-up: categories, amendments, suppliers, limits", "Reads each thread and extracts supplier, quantity, price and terms", "Runs gates in the playbook's order: missing info, blacklist, prompt injection, banned terms", "Compares price with target and walk-away using exact fraction arithmetic to decide COUNTER or REJECT", "Applies the approval limit to ESCALATE or ACCEPT, and writes ACTION:REASON:COUNTER_PRICE"],
+      myRole: "Team lead: designed the decision pipeline, owned the tricky edge cases and built the Streamlit demo for judges.",
       name: "The Procurement Desk", img: "procurement", url: "procurement-desk.streamlit.app", accent: "#ff5c8a", bg: "linear-gradient(135deg,#3a1022,#0d0d16)",
       event: "Data Sprint 2.0 · Agentic AI", role: "👑 Team Lead",
       tagline: "A negotiation agent that scored a perfect 1.00000 on Kaggle.",
@@ -80,6 +96,10 @@
       links: [["Live demo", "https://procurement-desk-vijayavani135.streamlit.app", true], ["Source code", GH + "procurement-desk-agent"]],
     },
     {
+      key: "stock", gallery: [["stocksense", "Home dashboard"], ["stock-reorder", "StockSense reorder list"], ["stock-trust", "Supplier Trust Score"], ["stock-billing", "Billing counter"]],
+      problem: "Small shops run out of fast movers like milk and rice, over-stock slow items that expire, and depend on suppliers who deliver late, short or at a new price.",
+      steps: ["Three models forecast each product's demand until the next delivery", "Adds safety stock for demand error and late deliveries (~95% service level)", "Order = forecast + safety − stock still fresh at delivery − open orders, capped by shelf life", "Ranks urgent → high → normal, then by days short and profit margin", "Cash-budget mode buys the must-haves first; a Trust Score learns each supplier's reliability"],
+      myRole: "Team member at Team Synergy Labs, contributing to the full-stack build of a bilingual Tamil + English shop app.",
       name: "StockSense", img: "stocksense", url: "stocksense · smart reorder planning", accent: "#3ee08f", bg: "linear-gradient(135deg,#0b2e22,#0d0d16)",
       event: "KSR Quantix Hackathon 2K26", role: "Team Synergy Labs",
       tagline: "Smart reorder planning for small retail shops.",
@@ -89,11 +109,15 @@
       links: [["Source code", GH + "Stocksense", true]],
     },
     {
+      key: "air", gallery: [["airwise", "Plan a cleaner-air day"]],
+      problem: "During severe winter smog, families get an AQI number but no practical plan: when to go outside, how to keep indoor air clean and which choices actually cut pollution.",
+      steps: ["Validates the household form against a whitelist", "Geocodes the city and fetches live AQI plus a 24-hour forecast (Open-Meteo / CAMS)", "Computes the impact maths deterministically: CO₂ saved, PM2.5 vs WHO, exposure", "Gemini writes a structured JSON plan, which is sanitised before display", "If Gemini fails or is slow, a rule engine returns a plan in the same shape"],
+      myRole: "Built the GenAI pipeline, the impact calculations and an accessible, responsive UI with 70 tests.",
       name: "AirWise", img: "airwise", url: "airwise · urban air quality", accent: "#ffb547", bg: "linear-gradient(135deg,#33240b,#0d0d16)",
       event: "PromptWars Virtual · Challenge 6", role: "GenAI build",
       tagline: "Breathe cleaner, emit less: a GenAI air-quality assistant.",
       desc: "Combines live AQI and a 24-hour forecast with Google Gemini to plan a low-emission day: the cleanest window for outdoor time, indoor air hacks, and the CO₂ and exposure impact of each choice. A rule engine takes over if the AI is unavailable.",
-      metrics: [["70", "tests"], ["24h", "AQI forecast"], ["100%", "uptime fallback"]],
+      metrics: [["70", "tests"], ["24h", "AQI forecast"], ["2", "engines: AI + rules"]],
       tags: ["Node.js", "Express", "Gemini API", "Docker", "Cloud Run"],
       links: [["Source code", GH + "airwise", true]],
     },
@@ -184,7 +208,7 @@
       const list = cat === "All" ? Object.values(SKILLS).flat() : SKILLS[cat];
       grid.innerHTML = list.map(([name, icon, note, invert], i) => {
         const logo = icon.endsWith(".svg")
-          ? `<img src="${DEV + icon}" alt="" loading="lazy" width="34" height="34"${invert ? ' style="filter:invert(1) brightness(1.6)"' : ""} />`
+          ? `<img src="${DEV + icon}" alt="" loading="lazy" width="34" height="34"${invert ? ' class="inv"' : ""} />`
           : `<span class="emoji">${icon}</span>`;
         return `<div class="skill enter" style="animation-delay:${Math.min(i, 20) * 30}ms"><span class="skill-logo">${logo}</span><b>${esc(name)}</b><small>${esc(note)}</small></div>`;
       }).join("");
@@ -195,7 +219,8 @@
   /* ======================= PROJECTS ======================= */
   $("#featured").innerHTML = FEATURED.map((p) => `
     <article class="feat reveal" style="--accent:${p.accent};--accent-bg:${p.bg}">
-      <div class="feat-media">
+      <div class="feat-media" data-case="${p.key}" role="button" tabindex="0" aria-label="Open ${esc(p.name)} case study">
+        <span class="zoom-hint">${p.gallery.length > 1 ? `View ${p.gallery.length} screens` : "Open case study"}</span>
         <div class="browser">
           <div class="browser-bar"><i></i><i></i><i></i><span>${esc(p.url)}</span></div>
           <img src="assets/${p.img}.webp" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="1200" height="750" />
@@ -209,7 +234,8 @@
         <div class="metrics">${p.metrics.map(([v, k]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>
         <div class="chips">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         <div class="feat-links">${p.links.map(([t, u, primary]) =>
-          `<a class="btn btn-sm ${primary ? "btn-grad" : "btn-ghost"} magnetic" href="${u}" target="_blank" rel="noopener">${t.startsWith("Source") ? GHICON : ""}${esc(t)}${t.startsWith("Source") ? "" : ARROW}</a>`).join("")}</div>
+          `<a class="btn btn-sm ${primary ? "btn-grad" : "btn-ghost"} magnetic" href="${u}" target="_blank" rel="noopener">${t.startsWith("Source") ? GHICON : ""}${esc(t)}${t.startsWith("Source") ? "" : ARROW}</a>`).join("")}
+          <button class="btn btn-sm btn-case magnetic" type="button" data-case="${p.key}">Case study</button></div>
       </div>
     </article>`).join("");
 
@@ -261,8 +287,8 @@
     const t0 = performance.now(), dur = 1600;
     (function step(now) {
       const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(to * e).toLocaleString() + suf;
-      if (p < 1) requestAnimationFrame(step);
+      el.textContent = Math.round(+el.dataset.count * e).toLocaleString() + (el.dataset.suffix || "");
+      if (p < 1) requestAnimationFrame(step); else el.dataset.done = "1";
     })(t0);
   }), { threshold: 0.6 });
   $$("[data-count]").forEach((el) => counters.observe(el));
@@ -271,8 +297,9 @@
   const ro = new IntersectionObserver((ens) => ens.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  const introDelay = document.documentElement.classList.contains("no-loader") ? 0 : 950;
   $$(".reveal").forEach((el, i) => {
-    if (el.closest(".hero")) el.style.transitionDelay = (i * 90) + "ms";
+    if (el.closest(".hero")) el.style.transitionDelay = (introDelay + i * 90) + "ms";
     ro.observe(el);
   });
 
@@ -314,6 +341,249 @@
     });
     hero.addEventListener("pointerleave", () => (tilt.style.transform = ""));
   }
+
+
+  /* ======================= THEME ======================= */
+  const themeBtn = $("#themeBtn"), metaTheme = $('meta[name="theme-color"]');
+  function setTheme(t, save) {
+    document.documentElement.dataset.theme = t;
+    metaTheme.setAttribute("content", t === "light" ? "#f6f4fb" : "#08080d");
+    themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
+    if (save) { try { localStorage.setItem("vk-theme", t); } catch (e) {} }
+  }
+  setTheme(document.documentElement.dataset.theme || "dark");
+  const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light", true);
+  themeBtn.addEventListener("click", toggleTheme);
+
+  /* ======================= INTRO LOADER ======================= */
+  (function loader() {
+    const el = $("#loader");
+    if (document.documentElement.classList.contains("no-loader")) return;
+    const t0 = performance.now();
+    let gone = false;
+    const hide = () => {
+      if (gone) return; gone = true;
+      el.classList.add("done");
+      try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {}
+    };
+    const finish = () => setTimeout(hide, Math.max(0, 1000 - (performance.now() - t0)));
+    if (document.readyState === "complete") finish(); else addEventListener("load", finish, { once: true });
+    setTimeout(hide, 2500);
+  })();
+
+  /* ======================= TOAST ======================= */
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function copyLink() {
+    const url = "https://vijayavani27-ai.github.io/my_portfolio/";
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => toast("Portfolio link copied ✓"), () => toast(url));
+  }
+
+  /* ======================= BACK TO TOP ======================= */
+  (function fab() {
+    const btn = $("#fabTop"), ring = $("#ringProg"), C = 2 * Math.PI * 26;
+    ring.style.strokeDasharray = C;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const f = max > 0 ? Math.min(1, scrollY / max) : 0;
+      ring.style.strokeDashoffset = C * (1 - f);
+      btn.classList.toggle("show", scrollY > innerHeight * 0.8);
+    };
+    addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+
+  /* ======================= CASE STUDY ======================= */
+  const caseDlg = $("#caseDialog"), caseContent = $("#caseContent");
+  let caseReturn = null, caseGallery = [], caseIdx = 0;
+  function showShot(i) {
+    if (!caseGallery.length) return;
+    caseIdx = (i + caseGallery.length) % caseGallery.length;
+    const [img, cap, mobile] = caseGallery[caseIdx], el = $("#caseImg");
+    el.style.opacity = 0;
+    setTimeout(() => {
+      el.src = `assets/${img}.webp`; el.alt = cap; el.className = mobile ? "mobile" : "";
+      el.style.opacity = 1;
+    }, reduce ? 0 : 140);
+    $$(".case-thumbs button", caseContent).forEach((b, j) => b.setAttribute("aria-current", j === caseIdx));
+  }
+  function openCase(key) {
+    const p = FEATURED.find((f) => f.key === key);
+    if (!p) return;
+    caseReturn = document.activeElement;
+    caseGallery = p.gallery; caseIdx = 0;
+    caseDlg.style.setProperty("--accent", p.accent);
+    caseDlg.style.setProperty("--accent-bg", p.bg);
+    const g = p.gallery;
+    caseContent.innerHTML = `
+      <div class="case-hero"><div class="case-main"><img id="caseImg" src="assets/${g[0][0]}.webp" alt="${esc(g[0][1])}" class="${g[0][2] ? "mobile" : ""}" /></div></div>
+      ${g.length > 1 ? `<div class="case-thumbs" role="group" aria-label="Screenshots (use ← → keys)">${g.map(([img, cap], i) =>
+        `<button type="button" data-i="${i}" aria-label="${esc(cap)}" aria-current="${i === 0}"><img src="assets/${img}.webp" alt="" loading="lazy" /></button>`).join("")}</div>` : ""}
+      <div class="case-body">
+        <div>
+          <div class="feat-meta"><span class="badge role">${esc(p.role)}</span><span class="badge">${esc(p.event)}</span></div>
+          <h2 id="caseTitle">${esc(p.name)}</h2>
+          <p class="tagline">${esc(p.tagline)}</p>
+          <h4>The problem</h4>
+          <p>${esc(p.problem)}</p>
+          <h4>How it works</h4>
+          <ol class="steps">${p.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        </div>
+        <aside class="case-side">
+          <div class="metrics">${p.metrics.map(([v, k]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>
+          <div class="box"><h4>My role</h4><p>${esc(p.myRole)}</p></div>
+          <div class="box"><h4>Built with</h4><div class="chips" style="margin:0">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
+          <div class="case-links">${p.links.map(([t, u, primary]) =>
+            `<a class="btn btn-sm ${primary ? "btn-grad" : "btn-ghost"}" href="${u}" target="_blank" rel="noopener">${t.startsWith("Source") ? GHICON : ""}${esc(t)}${t.startsWith("Source") ? "" : ARROW}</a>`).join("")}</div>
+        </aside>
+      </div>`;
+    $$(".case-thumbs button", caseContent).forEach((b) => b.addEventListener("click", () => showShot(+b.dataset.i)));
+    caseDlg.showModal();
+    caseContent.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    $("#caseClose").focus();
+  }
+  caseDlg.addEventListener("close", () => {
+    document.body.style.overflow = "";
+    if (caseReturn && caseReturn.focus) caseReturn.focus();
+  });
+  $("#caseClose").addEventListener("click", () => caseDlg.close());
+  caseDlg.addEventListener("click", (e) => { if (e.target === caseDlg) caseDlg.close(); });
+  caseDlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); showShot(caseIdx + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); showShot(caseIdx - 1); }
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("[data-case]");
+    if (t && !caseDlg.contains(t)) openCase(t.dataset.case);
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".feat-media[data-case]")) {
+      e.preventDefault(); openCase(e.target.dataset.case);
+    }
+  });
+
+  /* ======================= COMMAND PALETTE ======================= */
+  (function palette() {
+    const dlg = $("#palette"), input = $("#palInput"), list = $("#palList");
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $("#kbdHint").textContent = mac ? "⌘ K" : "Ctrl K";
+    const jump = (sel) => () => $(sel).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    const open = (u) => () => window.open(u, "_blank", "noopener");
+    const CMDS = [
+      ...[["About", "#about", "👋"], ["Skills", "#skills", "🧰"], ["Projects", "#projects", "🚀"], ["Journey", "#journey", "🧭"], ["Contact", "#contact", "✉️"]]
+        .map(([t, sel, i]) => ({ g: "Sections", t, i, hint: "Jump to", run: jump(sel) })),
+      ...FEATURED.map((p) => ({ g: "Case studies", t: p.name, i: "📂", hint: p.event, k: p.tags.join(" ") + " " + p.tagline, run: () => openCase(p.key) })),
+      ...CREATIVE.map(([t, , d, u]) => ({ g: "Live sites", t, i: "✨", hint: "Open ↗", k: d + " techfest", run: open(u) })),
+      { g: "Links", t: "LinkedIn", i: "💼", hint: "Vijayavani K ↗", run: open("https://www.linkedin.com/in/vijayavani-k") },
+      { g: "Links", t: "GitHub", i: "🐙", hint: "@vijayavani27-AI ↗", run: open("https://github.com/vijayavani27-AI") },
+      { g: "Links", t: "Salesforce Trailhead", i: "☁️", hint: "Ranger ↗", run: open("https://www.salesforce.com/trailblazer/zrgab4r01098mad815") },
+      { g: "Actions", t: "Toggle light / dark theme", i: "🌓", hint: "Theme", k: "mode colour color", run: toggleTheme },
+      { g: "Actions", t: "Copy portfolio link", i: "🔗", hint: "Share", k: "url clipboard", run: copyLink },
+    ];
+    let shown = [], sel = 0;
+    function render() {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      shown = CMDS.filter((c) => {
+        const hay = `${c.t} ${c.g} ${c.hint} ${c.k || ""}`.toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+      sel = Math.min(sel, Math.max(0, shown.length - 1));
+      if (!shown.length) { list.innerHTML = `<li class="pal-empty">No results for “${esc(input.value)}”</li>`; input.removeAttribute("aria-activedescendant"); return; }
+      let html = "", group = "";
+      shown.forEach((c, i) => {
+        if (c.g !== group) { group = c.g; html += `<li class="pal-group" role="presentation">${esc(group)}</li>`; }
+        html += `<li class="pal-item" role="option" id="pal-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="pi-icon" aria-hidden="true">${c.i}</span>${esc(c.t)}<small>${esc(c.hint)}</small></li>`;
+      });
+      list.innerHTML = html;
+      input.setAttribute("aria-activedescendant", "pal-" + sel);
+    }
+    function move(d) {
+      if (!shown.length) return;
+      sel = (sel + d + shown.length) % shown.length;
+      $$(".pal-item", list).forEach((li) => li.setAttribute("aria-selected", +li.dataset.i === sel));
+      input.setAttribute("aria-activedescendant", "pal-" + sel);
+      const cur = $(`#pal-${sel}`); if (cur) cur.scrollIntoView({ block: "nearest" });
+    }
+    function run(i) {
+      const c = shown[i]; if (!c) return;
+      dlg.close();
+      setTimeout(c.run, 60);
+    }
+    function show() {
+      if (dlg.open) return;
+      input.value = ""; sel = 0; render();
+      dlg.showModal(); input.focus();
+    }
+    $("#palBtn").addEventListener("click", show);
+    input.addEventListener("input", () => { sel = 0; render(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+    });
+    list.addEventListener("click", (e) => { const li = e.target.closest(".pal-item"); if (li) run(+li.dataset.i); });
+    list.addEventListener("pointermove", (e) => {
+      const li = e.target.closest(".pal-item");
+      if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; move(0); }
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("keydown", (e) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); dlg.open ? dlg.close() : show(); }
+      else if (e.key === "/" && !typing && !caseDlg.open) { e.preventDefault(); show(); }
+    });
+  })();
+
+  /* ======================= LIVE GITHUB ======================= */
+  (async function github() {
+    const wrap = $("#ghLive"), grid = $("#ghGrid");
+    const USER = "vijayavani27-AI";
+    const SKIP = ["my_portfolio", "my-portfolio", USER, "samplerepo"];
+    const COLORS = { JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", Java: "#b07219", HTML: "#e34c26", CSS: "#663399", "Jupyter Notebook": "#DA5B0B", Ruby: "#701516", PowerShell: "#012456", Shell: "#89e051" };
+    const ago = (d) => {
+      const sec = (Date.now() - new Date(d)) / 1000;
+      for (const [n, l] of [[31536000, "year"], [2592000, "month"], [86400, "day"], [3600, "hour"], [60, "minute"]]) {
+        const v = Math.floor(sec / n); if (v >= 1) return `${v} ${l}${v > 1 ? "s" : ""} ago`;
+      }
+      return "just now";
+    };
+    const pretty = (n) => n.replace(/[-_]+/g, " ");
+    try {
+      const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 9000);
+      const [uRes, rRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${USER}`, { signal: ctrl.signal }),
+        fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=40`, { signal: ctrl.signal }),
+      ]);
+      if (!rRes.ok) throw new Error("repos " + rRes.status);
+      const repos = (await rRes.json()).filter((r) => !r.fork && !r.archived && !SKIP.includes(r.name) && !/^skills-|copilot/i.test(r.name)).slice(0, 6);
+      if (!repos.length) throw new Error("none");
+      grid.innerHTML = repos.map((r) => `
+        <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+          <span class="repo-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>${esc(pretty(r.name))}</span>
+          <p>${esc(r.description || `${r.language ? r.language + " project" : "Project"}: open the repository to explore the code and README.`)}</p>
+          <span class="repo-meta">
+            ${r.language ? `<span><i class="lang-dot" style="background:${COLORS[r.language] || "#8b5cff"}"></i>${esc(r.language)}</span>` : ""}
+            ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ""}
+            <span>Updated ${ago(r.pushed_at)}</span>
+          </span>
+        </a>`).join("");
+      if (uRes.ok) {
+        const u = await uRes.json(), el = $("#repoCount");
+        if (u.public_repos) {
+          el.dataset.count = u.public_repos; el.dataset.suffix = "";
+          if (el.dataset.done) el.textContent = u.public_repos;
+        }
+      }
+    } catch (e) {
+      wrap.hidden = true;
+    }
+  })();
 
   $("#year").textContent = new Date().getFullYear();
   onScroll();
